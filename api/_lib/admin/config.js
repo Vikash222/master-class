@@ -1,7 +1,7 @@
-import { requireAdmin } from '../_lib/auth.js';
-import { DEFAULT_CMS_EXTRAS } from '../_lib/defaults.js';
-import { getSupabaseAdmin } from '../_lib/supabase.js';
-import { isSafeHttpsUrl } from '../_lib/validation.js';
+import { requireAdmin } from '../auth.js';
+import { DEFAULT_CMS_EXTRAS } from '../defaults.js';
+import { getSupabaseAdmin } from '../supabase.js';
+import { isSafeHttpsUrl } from '../validation.js';
 
 const EXTENDED_KEYS = [
   'original_price_inr',

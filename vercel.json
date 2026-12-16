@@ -1,6 +1,7 @@
 {
   "installCommand": "npm cache clean --force && npm install --prefer-online",
   "rewrites": [
+    { "source": "/api/admin/:action", "destination": "/api/admin?action=:action" },
     { "source": "/api/(.*)", "destination": "/api/$1" },
     { "source": "/(.*)", "destination": "/index.html" }
   ],

@@ -1,4 +1,4 @@
-import { requireAdmin } from '../_lib/auth.js';
+import { requireAdmin } from '../auth.js';
 
 export default async function handler(req, res) {
   if (req.method !== 'GET') {

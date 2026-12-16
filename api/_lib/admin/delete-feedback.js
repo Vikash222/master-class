@@ -1,5 +1,5 @@
-import { requireAdmin } from '../_lib/auth.js';
-import { getSupabaseAdmin } from '../_lib/supabase.js';
+import { requireAdmin } from '../auth.js';
+import { getSupabaseAdmin } from '../supabase.js';
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {

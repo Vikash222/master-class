@@ -1,5 +1,5 @@
-import { clearAdminCookie } from '../_lib/auth.js';
-import { setNoStore } from '../_lib/validation.js';
+import { clearAdminCookie } from '../auth.js';
+import { setNoStore } from '../validation.js';
 
 export default async function handler(req, res) {
   setNoStore(res);

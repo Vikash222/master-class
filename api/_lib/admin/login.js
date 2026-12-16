@@ -1,11 +1,11 @@
-import { getSupabaseAdmin } from '../_lib/supabase.js';
+import { getSupabaseAdmin } from '../supabase.js';
 import {
   getClientIp,
   setAdminCookie,
   signAdminJwt,
   verifyAdminCredentials
-} from '../_lib/auth.js';
-import { setNoStore } from '../_lib/validation.js';
+} from '../auth.js';
+import { setNoStore } from '../validation.js';
 
 const MAX_ATTEMPTS = 5;
 const LOCK_MINUTES = 15;

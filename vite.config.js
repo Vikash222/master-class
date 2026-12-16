@@ -471,7 +471,11 @@ function localApiDevPlugin() {
         if (!req.url || !req.url.startsWith('/api/')) return next();
 
         const reqPath = req.url.split('?')[0];
-        const relativeFile = path.join(server.config.root, `${reqPath}.js`);
+        let relativeFile = path.join(server.config.root, `${reqPath}.js`);
+        if (reqPath.startsWith('/api/admin/')) {
+          relativeFile = path.join(server.config.root, 'api/admin.js');
+          req.query = { ...(req.query || {}), action: reqPath.slice('/api/admin/'.length) };
+        }
         if (!fs.existsSync(relativeFile)) {
           res.statusCode = 404;
           res.setHeader('Content-Type', 'application/json');
