@@ -6,7 +6,7 @@ const BASE_PUBLIC_FIELDS =
   'title, subtitle, host_name, host_credentials, host_bio, price_inr, max_seats, seats_booked, session_start_time, session_duration_mins, early_join_buffer_mins, force_open_gate, entry_rules, curriculum_modules';
 
 const EXTENDED_PUBLIC_FIELDS =
-  `${BASE_PUBLIC_FIELDS}, original_price_inr, registration_open, payment_sound, poster_enabled, poster_url, poster_link, hero_badge, banner_text, target_audience, support_contact, learning_outcomes, bonus_perks, faqs`;
+  `${BASE_PUBLIC_FIELDS}, original_price_inr, registration_open, poster_enabled, poster_url, poster_link, hero_badge, banner_text, target_audience, support_contact, learning_outcomes, bonus_perks, faqs`;
 
 export default async function handler(req, res) {
   setNoStore(res);
@@ -23,7 +23,7 @@ export default async function handler(req, res) {
       .eq('id', 1)
       .single();
 
-    if (error && error.code === '42703') {
+    if (error && (error.code === '42703' || error.code === 'PGRST204')) {
       const fallback = await supabase
         .from('workshop_config')
         .select(BASE_PUBLIC_FIELDS)

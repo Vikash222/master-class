@@ -6,7 +6,6 @@ import { isSafeHttpsUrl } from '../validation.js';
 const EXTENDED_KEYS = [
   'original_price_inr',
   'registration_open',
-  'payment_sound',
   'poster_enabled',
   'poster_url',
   'poster_link',
@@ -126,10 +125,6 @@ export default async function handler(req, res) {
       updatePayload.registration_open = body.registration_open;
     }
 
-    if (typeof body.payment_sound === 'string') {
-      updatePayload.payment_sound = body.payment_sound.trim();
-    }
-
     if (typeof body.poster_enabled === 'boolean') {
       updatePayload.poster_enabled = body.poster_enabled;
     }
@@ -197,7 +192,7 @@ export default async function handler(req, res) {
       .select('*')
       .single();
 
-    if (error && error.code === '42703') {
+    if (error && (error.code === '42703' || error.code === 'PGRST204')) {
       for (const k of EXTENDED_KEYS) delete updatePayload[k];
       const retry = await supabase
         .from('workshop_config')

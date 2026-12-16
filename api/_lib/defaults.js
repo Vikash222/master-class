@@ -1,7 +1,6 @@
 export const DEFAULT_CMS_EXTRAS = {
   original_price_inr: 399,
   registration_open: true,
-  payment_sound: 'chime',
   poster_enabled: false,
   poster_url: '',
   poster_link: '',
