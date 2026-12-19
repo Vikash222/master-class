@@ -808,38 +808,76 @@ export default function AdminDashboardPage() {
                 <label className="block text-xs font-semibold text-slate-700 mb-1.5">
                   Session Date &amp; Start Time (IST)
                 </label>
-                <div className="grid grid-cols-2 gap-2">
-                  <input
-                    type="date"
-                    value={toISTInputValue(config.session_start_time).slice(0, 10)}
-                    onChange={(e) => {
-                      const d = e.target.value;
-                      const t = toISTInputValue(config.session_start_time).slice(11, 16) || '18:00';
-                      if (d) {
-                        setConfig({
-                          ...config,
-                          session_start_time: fromISTInputValue(`${d}T${t}`)
-                        });
-                      }
-                    }}
-                    className="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-zinc-900"
-                  />
-                  <input
-                    type="time"
-                    value={toISTInputValue(config.session_start_time).slice(11, 16)}
-                    onChange={(e) => {
-                      const t = e.target.value;
-                      const d = toISTInputValue(config.session_start_time).slice(0, 10);
-                      if (d && t) {
-                        setConfig({
-                          ...config,
-                          session_start_time: fromISTInputValue(`${d}T${t}`)
-                        });
-                      }
-                    }}
-                    className="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-zinc-900"
-                  />
-                </div>
+                {(() => {
+                  const istVal = toISTInputValue(config.session_start_time) || '2026-12-27T18:00';
+                  const istDate = istVal.slice(0, 10);
+                  const [hh24Str, mmStr] = (istVal.slice(11, 16) || '18:00').split(':');
+                  const hh24 = Number(hh24Str);
+                  const ampm = hh24 >= 12 ? 'PM' : 'AM';
+                  const hh12 = String(hh24 % 12 === 0 ? 12 : hh24 % 12).padStart(2, '0');
+
+                  const updateIst = (newDate, newH12, newMm, newAmPm) => {
+                    let h24 = Number(newH12) % 12;
+                    if (newAmPm === 'PM') h24 += 12;
+                    const h24Str = String(h24).padStart(2, '0');
+                    setConfig({
+                      ...config,
+                      session_start_time: fromISTInputValue(`${newDate}T${h24Str}:${newMm}`)
+                    });
+                  };
+
+                  return (
+                    <div className="space-y-2">
+                      <input
+                        type="date"
+                        value={istDate}
+                        onChange={(e) => {
+                          if (e.target.value) updateIst(e.target.value, hh12, mmStr, ampm);
+                        }}
+                        className="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-zinc-900"
+                      />
+                      <div className="grid grid-cols-3 gap-2">
+                        <select
+                          value={hh12}
+                          onChange={(e) => updateIst(istDate, e.target.value, mmStr, ampm)}
+                          aria-label="Hour (IST)"
+                          className="px-2.5 py-2 rounded-xl border border-stone-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-zinc-900"
+                        >
+                          {Array.from({ length: 12 }, (_, i) => String(i + 1).padStart(2, '0')).map(
+                            (h) => (
+                              <option key={h} value={h}>
+                                {h}
+                              </option>
+                            )
+                          )}
+                        </select>
+                        <select
+                          value={mmStr}
+                          onChange={(e) => updateIst(istDate, hh12, e.target.value, ampm)}
+                          aria-label="Minute (IST)"
+                          className="px-2.5 py-2 rounded-xl border border-stone-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-zinc-900"
+                        >
+                          {Array.from({ length: 60 }, (_, i) => String(i).padStart(2, '0')).map(
+                            (m) => (
+                              <option key={m} value={m}>
+                                {m}
+                              </option>
+                            )
+                          )}
+                        </select>
+                        <select
+                          value={ampm}
+                          onChange={(e) => updateIst(istDate, hh12, mmStr, e.target.value)}
+                          aria-label="AM/PM (IST)"
+                          className="px-2.5 py-2 rounded-xl border border-stone-300 bg-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-zinc-900"
+                        >
+                          <option value="AM">AM</option>
+                          <option value="PM">PM</option>
+                        </select>
+                      </div>
+                    </div>
+                  );
+                })()}
                 <p className="text-[11px] font-medium text-emerald-700 mt-1">
                   Selected: {formatISTDateTime(config.session_start_time)}
                 </p>
