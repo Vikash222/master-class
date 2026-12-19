@@ -1,5 +1,4 @@
 import { getSupabaseAdmin } from './_lib/supabase.js';
-import { DEFAULT_CMS_EXTRAS } from './_lib/defaults.js';
 import { setNoStore } from './_lib/validation.js';
 
 const BASE_PUBLIC_FIELDS =
@@ -29,7 +28,7 @@ export default async function handler(req, res) {
         .select(BASE_PUBLIC_FIELDS)
         .eq('id', 1)
         .single();
-      data = fallback.data ? { ...DEFAULT_CMS_EXTRAS, ...fallback.data } : null;
+      data = fallback.data || null;
       error = fallback.error;
     }
 
@@ -41,7 +40,6 @@ export default async function handler(req, res) {
     const razorpayMode = keyId.startsWith('rzp_live_') ? 'live' : 'test';
 
     return res.status(200).json({
-      ...DEFAULT_CMS_EXTRAS,
       ...data,
       seats_left: Math.max(0, data.max_seats - data.seats_booked),
       razorpay_mode: razorpayMode

@@ -1,5 +1,4 @@
 import { requireAdmin } from '../auth.js';
-import { DEFAULT_CMS_EXTRAS } from '../defaults.js';
 import { getSupabaseAdmin } from '../supabase.js';
 import { isSafeHttpsUrl } from '../validation.js';
 
@@ -41,7 +40,7 @@ export default async function handler(req, res) {
       keyId.length > 10 ? `${keyId.slice(0, 9)}••••${keyId.slice(-4)}` : keyId ? 'Configured' : 'Not Set';
 
     return res.status(200).json({
-      config: { ...DEFAULT_CMS_EXTRAS, ...data },
+      config: data,
       env_payment: {
         razorpay_key_id_masked: maskedKey,
         razorpay_mode: keyId.startsWith('rzp_live_') ? 'live' : 'test'
@@ -200,7 +199,7 @@ export default async function handler(req, res) {
         .eq('id', 1)
         .select('*')
         .single();
-      data = retry.data ? { ...DEFAULT_CMS_EXTRAS, ...retry.data } : null;
+      data = retry.data || null;
       error = retry.error;
     }
 
@@ -208,7 +207,7 @@ export default async function handler(req, res) {
       return res.status(500).json({ error: 'Failed to update workshop config.' });
     }
 
-    return res.status(200).json({ config: { ...DEFAULT_CMS_EXTRAS, ...data } });
+    return res.status(200).json({ config: data });
   }
 
   return res.status(405).json({ error: 'Method not allowed' });
