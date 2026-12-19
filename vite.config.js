@@ -458,6 +458,25 @@ async function handleLocalPreviewApi(reqPath, req, res, rootDir) {
     return res.status(200).json({ deleted: true, feedback_id: id });
   }
 
+  if (reqPath === '/api/admin/toggle-pass-status' && req.method === 'POST') {
+    const admin = requireAdmin(req, res);
+    if (!admin) return;
+    const { attendee_id, next_status } = req.body || {};
+    const target = db.attendees.find((a) => a.id === attendee_id);
+    if (!target || !['PAID', 'REFUNDED'].includes(next_status)) {
+      return res.status(400).json({ error: 'Invalid attendee_id or next_status.' });
+    }
+    if (target.payment_status !== next_status) {
+      target.payment_status = next_status;
+      db.config.seats_booked = Math.max(
+        0,
+        (db.config.seats_booked || 0) + (next_status === 'REFUNDED' ? -1 : 1)
+      );
+      writeDb(db);
+    }
+    return res.status(200).json({ updated: true, attendee: target });
+  }
+
   return null;
 }
 

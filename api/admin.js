@@ -5,6 +5,7 @@ import configHandler from './_lib/admin/config.js';
 import attendeesHandler from './_lib/admin/attendees.js';
 import resetDeviceHandler from './_lib/admin/reset-device.js';
 import deleteFeedbackHandler from './_lib/admin/delete-feedback.js';
+import togglePassStatusHandler from './_lib/admin/toggle-pass-status.js';
 
 const ROUTES = {
   login: loginHandler,
@@ -13,7 +14,8 @@ const ROUTES = {
   config: configHandler,
   attendees: attendeesHandler,
   'reset-device': resetDeviceHandler,
-  'delete-feedback': deleteFeedbackHandler
+  'delete-feedback': deleteFeedbackHandler,
+  'toggle-pass-status': togglePassStatusHandler
 };
 
 export default async function handler(req, res) {

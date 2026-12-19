@@ -59,6 +59,7 @@ export default function AdminDashboardPage() {
   const [copiedWhitelist, setCopiedWhitelist] = useState(false);
   const [copiedWaitlist, setCopiedWaitlist] = useState(false);
   const [resettingId, setResettingId] = useState(null);
+  const [togglingStatusId, setTogglingStatusId] = useState(null);
   const [deletingFeedbackId, setDeletingFeedbackId] = useState(null);
 
   const loadDashboardData = useCallback(async () => {
@@ -283,6 +284,40 @@ export default function AdminDashboardPage() {
       ['Name', 'Gmail', 'WhatsApp', 'College/Year', 'Joined At'],
       waitlist.map((w) => [w.name, w.gmail, w.whatsapp, w.college_year, w.created_at])
     );
+  };
+
+  const handleTogglePassStatus = async (attendee) => {
+    const nextStatus = attendee.payment_status === 'PAID' ? 'REFUNDED' : 'PAID';
+    setTogglingStatusId(attendee.id);
+    try {
+      const res = await fetch('/api/admin/toggle-pass-status', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ attendee_id: attendee.id, next_status: nextStatus })
+      });
+      if (res.status === 401) {
+        setAuthenticated(false);
+        return;
+      }
+      if (res.ok) {
+        setAttendees((prev) =>
+          prev.map((a) => (a.id === attendee.id ? { ...a, payment_status: nextStatus } : a))
+        );
+        setConfig((prev) =>
+          prev
+            ? {
+                ...prev,
+                seats_booked: Math.max(
+                  0,
+                  (prev.seats_booked || 0) + (nextStatus === 'REFUNDED' ? -1 : 1)
+                )
+              }
+            : prev
+        );
+      }
+    } finally {
+      setTogglingStatusId(null);
+    }
   };
 
   const handleDeleteFeedback = async (feedbackId) => {
@@ -602,15 +637,29 @@ export default function AdminDashboardPage() {
                         )}
                       </td>
                       <td className="py-3 px-3 text-right">
-                        <button
-                          type="button"
-                          disabled={!a.device_hash || resettingId === a.id}
-                          onClick={() => handleResetDevice(a.id)}
-                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-stone-200 text-xs font-medium text-zinc-700 hover:bg-stone-100 disabled:opacity-40"
-                        >
-                          <RotateCcw className="w-3.5 h-3.5" />
-                          Reset Device Lock
-                        </button>
+                        <div className="inline-flex items-center gap-1.5">
+                          <button
+                            type="button"
+                            disabled={!a.device_hash || resettingId === a.id}
+                            onClick={() => handleResetDevice(a.id)}
+                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-stone-200 text-xs font-medium text-zinc-700 hover:bg-stone-100 disabled:opacity-40"
+                          >
+                            <RotateCcw className="w-3.5 h-3.5" />
+                            Reset Device
+                          </button>
+                          <button
+                            type="button"
+                            disabled={togglingStatusId === a.id}
+                            onClick={() => handleTogglePassStatus(a)}
+                            className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border text-xs font-semibold disabled:opacity-40 ${
+                              a.payment_status === 'PAID'
+                                ? 'border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100'
+                                : 'border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
+                            }`}
+                          >
+                            {a.payment_status === 'PAID' ? 'Revoke' : 'Restore'}
+                          </button>
+                        </div>
                       </td>
                     </tr>
                   ))

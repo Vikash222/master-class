@@ -1,13 +1,37 @@
+import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ShieldCheck, KeyRound, Lock } from 'lucide-react';
+import { ShieldCheck, KeyRound, Lock, Download } from 'lucide-react';
 
 export default function Navbar() {
   const { pathname } = useLocation();
+  const [installPrompt, setInstallPrompt] = useState(null);
+
+  useEffect(() => {
+    const handler = (e) => {
+      e.preventDefault();
+      setInstallPrompt(e);
+    };
+    const installedHandler = () => setInstallPrompt(null);
+    window.addEventListener('beforeinstallprompt', handler);
+    window.addEventListener('appinstalled', installedHandler);
+    return () => {
+      window.removeEventListener('beforeinstallprompt', handler);
+      window.removeEventListener('appinstalled', installedHandler);
+    };
+  }, []);
+
+  const triggerInstall = async () => {
+    if (!installPrompt) return;
+    installPrompt.prompt();
+    const res = await installPrompt.userChoice;
+    if (res?.outcome === 'accepted') setInstallPrompt(null);
+  };
 
   const linkClass = (active) =>
-    `inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${active
-      ? 'bg-zinc-950 text-white shadow-sm'
-      : 'text-zinc-900 hover:text-zinc-950 hover:bg-stone-100'
+    `inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
+      active
+        ? 'bg-zinc-950 text-white shadow-sm'
+        : 'text-zinc-600 hover:text-zinc-950 hover:bg-stone-100'
     }`;
 
   return (
@@ -27,7 +51,8 @@ export default function Navbar() {
           </div>
         </Link>
 
-        <nav className="flex items-center gap-1.5 sm:gap-2">
+        {/* Desktop Nav */}
+        <nav className="hidden md:flex items-center gap-2">
           <Link to="/" className={linkClass(pathname === '/')}>
             Overview
           </Link>
@@ -39,7 +64,39 @@ export default function Navbar() {
             <Lock className="w-4 h-4" />
             Host Admin
           </Link>
+          {installPrompt && (
+            <button
+              type="button"
+              onClick={triggerInstall}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700 shadow-sm"
+            >
+              <Download className="w-3.5 h-3.5" />
+              Install App
+            </button>
+          )}
         </nav>
+
+        {/* Mobile Header Install Pill */}
+        <div className="md:hidden flex items-center gap-2">
+          {installPrompt ? (
+            <button
+              type="button"
+              onClick={triggerInstall}
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-zinc-950 text-white text-xs font-semibold shadow-sm"
+            >
+              <Download className="w-3.5 h-3.5 text-emerald-400" />
+              Install App
+            </button>
+          ) : (
+            <Link
+              to="/join"
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-stone-200 bg-stone-50 text-zinc-800 text-xs font-semibold"
+            >
+              <KeyRound className="w-3.5 h-3.5 text-emerald-700" />
+              Join Gate
+            </Link>
+          )}
+        </div>
       </div>
     </header>
   );
