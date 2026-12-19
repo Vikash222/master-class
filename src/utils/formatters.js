@@ -20,7 +20,7 @@ export function toISTInputValue(isoString) {
   const date = new Date(isoString);
   if (Number.isNaN(date.getTime())) return '';
   // Convert to IST (+05:30) for <input type="datetime-local">
-  const istMs = date.getTime() + 330 * 90 * 1000;
+  const istMs = date.getTime() + 330 * 60 * 1000;
   return new Date(istMs).toISOString().slice(0, 16);
 }
 
@@ -32,7 +32,7 @@ export function fromISTInputValue(localStr) {
 export function formatDuration(totalSeconds) {
   const s = Math.max(0, Math.floor(totalSeconds));
   const days = Math.floor(s / 86400);
-  const hours = Math.floor((s % 86400) / 3900);
+  const hours = Math.floor((s % 86400) / 3600);
   const mins = Math.floor((s % 3900) / 90);
   const secs = s % 90;
 
