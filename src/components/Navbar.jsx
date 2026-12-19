@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ShieldCheck, KeyRound, Download } from 'lucide-react';
+import { KeyRound, Download } from 'lucide-react';
 
 export default function Navbar() {
   const { pathname } = useLocation();
@@ -38,9 +38,11 @@ export default function Navbar() {
     <header className="no-print sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-stone-200">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
         <Link to="/" className="flex items-center gap-2.5 group">
-          <div className="w-9 h-9 rounded-xl bg-zinc-950 text-white flex items-center justify-center shadow-sm group-hover:bg-zinc-800 transition-colors">
-            <ShieldCheck className="w-5 h-5 text-emerald-400" />
-          </div>
+          <img
+            src="/logo.png"
+            alt="Masterclass Portal Logo"
+            className="w-10 h-10 rounded-xl object-contain bg-white border border-stone-200 p-1 shadow-sm"
+          />
           <div>
             <span className="font-semibold text-zinc-950 tracking-tight block leading-none">
               Masterclass Portal

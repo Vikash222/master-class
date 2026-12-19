@@ -752,7 +752,7 @@ export default function LandingPage() {
       <footer className="max-w-5xl mx-auto px-4 sm:px-6 pt-10">
         <div className="border-t border-stone-200 pt-6 flex flex-wrap items-center justify-between gap-4 text-xs text-zinc-500">
           <div className="flex items-center gap-2">
-            <ShieldCheck className="w-4 h-4 text-emerald-700" />
+            <img src="/logo.png" alt="Masterclass Portal" className="w-5 h-5 object-contain" />
             <span>Masterclass Portal • Single-Device &amp; Time-Gated Google Meet Access</span>
           </div>
           <div className="flex flex-wrap items-center gap-4">
