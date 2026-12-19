@@ -808,17 +808,38 @@ export default function AdminDashboardPage() {
                 <label className="block text-xs font-semibold text-slate-700 mb-1.5">
                   Session Date &amp; Start Time (IST)
                 </label>
-                <input
-                  type="datetime-local"
-                  value={toISTInputValue(config.session_start_time)}
-                  onChange={(e) =>
-                    setConfig({
-                      ...config,
-                      session_start_time: fromISTInputValue(e.target.value)
-                    })
-                  }
-                  className="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-zinc-900"
-                />
+                <div className="grid grid-cols-2 gap-2">
+                  <input
+                    type="date"
+                    value={toISTInputValue(config.session_start_time).slice(0, 10)}
+                    onChange={(e) => {
+                      const d = e.target.value;
+                      const t = toISTInputValue(config.session_start_time).slice(11, 16) || '18:00';
+                      if (d) {
+                        setConfig({
+                          ...config,
+                          session_start_time: fromISTInputValue(`${d}T${t}`)
+                        });
+                      }
+                    }}
+                    className="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-zinc-900"
+                  />
+                  <input
+                    type="time"
+                    value={toISTInputValue(config.session_start_time).slice(11, 16)}
+                    onChange={(e) => {
+                      const t = e.target.value;
+                      const d = toISTInputValue(config.session_start_time).slice(0, 10);
+                      if (d && t) {
+                        setConfig({
+                          ...config,
+                          session_start_time: fromISTInputValue(`${d}T${t}`)
+                        });
+                      }
+                    }}
+                    className="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-zinc-900"
+                  />
+                </div>
                 <p className="text-[11px] font-medium text-emerald-700 mt-1">
                   Selected: {formatISTDateTime(config.session_start_time)}
                 </p>
