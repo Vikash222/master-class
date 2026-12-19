@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Compass, KeyRound, Lock, Download, X, Share } from 'lucide-react';
+import { Compass, KeyRound, Download, X, Share } from 'lucide-react';
 
 function isStandaloneMode() {
   return (
@@ -127,12 +127,6 @@ export default function MobilePwaBar() {
             className={`w-5 h-5 ${pathname === '/join' ? 'text-emerald-700' : 'text-zinc-400'}`}
           />
           <span>Join Gate</span>
-        </Link>
-        <Link to="/admin" className={tabClass(pathname === '/admin')}>
-          <Lock
-            className={`w-5 h-5 ${pathname === '/admin' ? 'text-emerald-700' : 'text-zinc-400'}`}
-          />
-          <span>Admin</span>
         </Link>
       </nav>
     </>

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ShieldCheck, KeyRound, Lock, Download } from 'lucide-react';
+import { ShieldCheck, KeyRound, Download } from 'lucide-react';
 
 export default function Navbar() {
   const { pathname } = useLocation();
@@ -59,10 +59,6 @@ export default function Navbar() {
           <Link to="/join" className={linkClass(pathname === '/join')}>
             <KeyRound className="w-4 h-4" />
             Join Gate
-          </Link>
-          <Link to="/admin" className={linkClass(pathname === '/admin')}>
-            <Lock className="w-4 h-4" />
-            Host Admin
           </Link>
           {installPrompt && (
             <button
