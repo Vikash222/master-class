@@ -1,5 +1,5 @@
-const CACHE_NAME = 'mc-portal-shell-v1';
-const APP_SHELL = ['/', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png'];
+const CACHE_NAME = 'mc-portal-shell-v2';
+const APP_SHELL = ['/', '/manifest.webmanifest', '/icons/icon-192.png?v=2', '/icons/icon-512.png?v=2'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
