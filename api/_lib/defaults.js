@@ -60,13 +60,13 @@ export const DEFAULT_CMS_EXTRAS = {
 export function createDefaultWorkshopConfig() {
   return {
     id: 1,
-    title: 'Production-Grade Full-Stack Architecture & AI Agents',
+    title: 'Build a Professional Portfolio Without Coding (For Jobs & Internships)',
     subtitle:
-      'A focused 90-minute live implementation masterclass with real-world system design, live coding, and interactive Q&A.',
+      'A focused 90-minute live hands-on masterclass where you will build, customize, and publish a recruiter-ready personal portfolio website without writing a single line of code — only ₹50.',
     host_name: 'Vikash Kumar',
-    host_credentials: 'Senior Systems Architect • Full-Stack Engineer',
+    host_credentials: 'Full-Stack Builder & No-Code Portfolio Mentor',
     host_bio:
-      'Building scalable web systems, zero-bypass payment architectures, and high-reliability developer tools.',
+      'Helping students and aspiring professionals launch clean, high-converting portfolios and land jobs & internships faster.',
     original_price_inr: DEFAULT_CMS_EXTRAS.original_price_inr,
     price_inr: 50,
     max_seats: 100,
