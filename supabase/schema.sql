@@ -6,11 +6,11 @@
 -- 1. Workshop Configuration (Singleton row id = 1)
 CREATE TABLE IF NOT EXISTS public.workshop_config (
   id INTEGER PRIMARY KEY DEFAULT 1 CHECK (id = 1),
-  title TEXT NOT NULL DEFAULT 'Production-Grade Full-Stack Architecture & AI Agents',
-  subtitle TEXT NOT NULL DEFAULT 'A focused 90-minute live implementation masterclass with real-world system design, live coding, and Q&A.',
-  host_name TEXT NOT NULL DEFAULT 'Masterclass Host',
-  host_credentials TEXT NOT NULL DEFAULT 'Senior Systems Architect',
-  host_bio TEXT NOT NULL DEFAULT 'Building scalable web systems and developer tools.',
+  title TEXT NOT NULL DEFAULT 'Build a Professional Portfolio Without Coding (For Jobs & Internships)',
+  subtitle TEXT NOT NULL DEFAULT 'A focused 90-minute live hands-on masterclass where you will build, customize, and publish a recruiter-ready personal portfolio website without writing a single line of code — only ₹50.',
+  host_name TEXT NOT NULL DEFAULT 'Vikash Kumar',
+  host_credentials TEXT NOT NULL DEFAULT 'Full-Stack Builder & No-Code Portfolio Mentor',
+  host_bio TEXT NOT NULL DEFAULT 'Helping students and aspiring professionals launch clean, high-converting portfolios and land jobs & internships faster.',
   original_price_inr INTEGER NOT NULL DEFAULT 399 CHECK (original_price_inr >= 1),
   price_inr INTEGER NOT NULL DEFAULT 50 CHECK (price_inr >= 1),
   max_seats INTEGER NOT NULL DEFAULT 100 CHECK (max_seats >= 1),
