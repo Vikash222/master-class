@@ -2,6 +2,12 @@
 @tailwind components;
 @tailwind utilities;
 
+html,
+body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
 .bg-paper-grid {
   background-image: radial-gradient(#d6d3d1 1px, transparent 1px);
   background-size: 22px 22px;

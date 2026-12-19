@@ -377,66 +377,6 @@ export default function LandingPage() {
 
                   <CountdownTimer targetIso={workshop.session_start_time} />
 
-                  {/* Event Calendar & Reminder Options */}
-                  <div className="bg-stone-50 border border-stone-200 rounded-xl p-3 space-y-2">
-                    <span className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500 flex items-center gap-1.5">
-                      <BellRing className="w-3.5 h-3.5 text-emerald-700" />
-                      Add to Calendar &amp; Reminders
-                    </span>
-                    <div className="flex flex-wrap gap-1.5">
-                      <a
-                        href={buildGoogleCalendarUrl({
-                          title: workshop.title,
-                          startIso: workshop.session_start_time,
-                          durationMins: workshop.session_duration_mins,
-                          joinUrl: `${window.location.origin}/join`
-                        })}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white border border-stone-200 text-[11px] font-semibold text-zinc-800 hover:bg-stone-100"
-                      >
-                        <CalendarPlus className="w-3.5 h-3.5 text-emerald-700" />
-                        Google Calendar
-                      </a>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          downloadIcsEvent({
-                            title: workshop.title,
-                            startIso: workshop.session_start_time,
-                            durationMins: workshop.session_duration_mins,
-                            joinUrl: `${window.location.origin}/join`
-                          })
-                        }
-                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white border border-stone-200 text-[11px] font-semibold text-zinc-800 hover:bg-stone-100"
-                      >
-                        .ics Alert
-                      </button>
-                      <a
-                        href={buildWhatsAppReminderUrl({
-                          title: workshop.title,
-                          timeIST: formatISTDateTime(workshop.session_start_time),
-                          joinUrl: `${window.location.origin}/join`
-                        })}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white border border-stone-200 text-[11px] font-semibold text-zinc-800 hover:bg-stone-100"
-                      >
-                        WhatsApp
-                      </a>
-                      <button
-                        type="button"
-                        onClick={handleBrowserReminder}
-                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white border border-stone-200 text-[11px] font-semibold text-zinc-800 hover:bg-stone-100"
-                      >
-                        Notify Me
-                      </button>
-                    </div>
-                    {reminderMsg && (
-                      <p className="text-[11px] font-medium text-emerald-700">{reminderMsg}</p>
-                    )}
-                  </div>
-
                   {isRegistrationClosed ? (
                     <div className="w-full px-5 py-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 font-semibold text-sm text-center">
                       Registrations Closed by Host
